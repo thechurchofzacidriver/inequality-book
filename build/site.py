@@ -96,7 +96,7 @@ def build(fn,k,lab):
                 if 'پیش‌نیاز' in x[0]:
                     data['dag-'+k]=dag(x,k,defs)
                     h=re.sub(r'<div class="tw"><table>.*?</table></div>',lambda m:cards(x,k,defs),h,count=1,flags=re.S)
-                    q='کدام گام پایهٔ گام‌های دیگر است؟'
+                    q='در کادر '+lab+' کدام گام به کدام بسته است؟'
                     extra=graphbox('dag-'+k,q,'برای خواندن متن هر گام، روی آن بزنید.');gmap.append((q,k,lab,'dag-'+k,sid))
         if k=='ch1' and head.startswith('پیوست فصل'):
             x=tb[0];q='جینی درآمد و جینی ثروت چقدر فاصله دارند؟'
