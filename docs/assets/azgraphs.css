@@ -1,0 +1,106 @@
+/* azgraphs.css — ظاهر گراف‌ها و هیرو. رنگ‌های پیش‌فرض خنثی‌اند، نه پالت برند؛ هر پروژه متغیرها را عوض می‌کند.
+   قاعده‌های سخت (brand/design-rules.md الف): فاصله‌ی حروف فارسی ۰، متن فرعی ≥ ۱۳px، راست‌چین، تضاد ۴٫۵. */
+.azg{
+  --azg-tx:#0e1c1a;--azg-mu:#52645f;--azg-bd:#c9d6d2;--azg-sf:#ffffff;--azg-sf2:#eef3f1;--azg-ac:#0b6b5d;
+  --azg-g1:#0b7a69;--azg-g2:#1f5fbf;--azg-g3:#b8560a;--azg-g4:#7a3fc4;       /* رنگ گروه‌ها */
+  --azg-on:#ffffff;--azg-g1s:#d9f0ea;--azg-g2s:#dce8fb;--azg-g3s:#fbe6d2;--azg-g4s:#ead9fa;   /* همان‌ها، نرم برای پس‌زمینه */
+  font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;color:var(--azg-tx);letter-spacing:0;direction:rtl;
+}
+.azg[data-theme=dark],[data-theme=dark] .azg{
+  --azg-on:#05140f;  --azg-tx:#e8f1ef;--azg-mu:#9bb1ac;--azg-bd:#2a3a37;--azg-sf:#121c1a;--azg-sf2:#17231f;--azg-ac:#5fd3bf;
+  --azg-g1:#4fd1b8;--azg-g2:#7aa9ff;--azg-g3:#ffa65c;--azg-g4:#c9a0ff;
+  --azg-g1s:#123a33;--azg-g2s:#16284a;--azg-g3s:#40260f;--azg-g4s:#2c1b46;
+}
+@media(prefers-color-scheme:dark){.azg:not([data-theme=light]){
+  --azg-on:#05140f;  --azg-tx:#e8f1ef;--azg-mu:#9bb1ac;--azg-bd:#2a3a37;--azg-sf:#121c1a;--azg-sf2:#17231f;--azg-ac:#5fd3bf;
+  --azg-g1:#4fd1b8;--azg-g2:#7aa9ff;--azg-g3:#ffa65c;--azg-g4:#c9a0ff;
+  --azg-g1s:#123a33;--azg-g2s:#16284a;--azg-g3s:#40260f;--azg-g4s:#2c1b46;
+}}
+.azg-g1{--c:var(--azg-g1);--cs:var(--azg-g1s)}.azg-g2{--c:var(--azg-g2);--cs:var(--azg-g2s)}
+.azg-g3{--c:var(--azg-g3);--cs:var(--azg-g3s)}.azg-g4{--c:var(--azg-g4);--cs:var(--azg-g4s)}
+
+/* فریم: هیچ گرافی از آن بیرون نمی‌زند */
+.azg-wrap{position:relative;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;margin:10px 0}
+.azg-wrap svg{display:block;width:100%;height:auto;direction:rtl;font-family:inherit;letter-spacing:0}
+.azg-wrap text{letter-spacing:0}
+.azg-tip{position:absolute;z-index:8;pointer-events:none;background:var(--azg-sf);color:var(--azg-tx);border:1px solid var(--azg-bd);
+  border-radius:8px;padding:4px 10px;font-size:13px;line-height:1.7;opacity:0;transition:opacity .15s;max-width:260px;box-shadow:0 6px 20px rgba(0,0,0,.14)}
+.azg-tip.on{opacity:1}
+.azg-note{font-size:13px;color:var(--azg-mu);margin:4px 0 8px;line-height:1.8}
+.azg-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--azg-mu);margin:4px 0}
+.azg-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}
+.azg-nd{cursor:pointer;outline:none}.azg-nd:focus-visible rect,.azg-nd:focus-visible circle{stroke-width:3;stroke:var(--azg-ac)}
+.azg-bar:focus-visible,.azg-box:focus-visible{outline:2px solid var(--azg-ac)}
+@media print{.azg-wrap{break-inside:avoid}.azg-tip{display:none!important}}
+@media(prefers-reduced-motion:reduce){.azg-tip{transition:none}}
+
+/* ریبون گام‌ها و حلقه‌ی پیشرفت */
+.azg-rib{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;padding:0;list-style:none}
+.azg-rib li{display:flex;align-items:center;gap:6px;background:var(--cs,var(--azg-sf2));border:1px solid var(--c,var(--azg-bd));border-radius:999px;padding:3px 12px 3px 8px;font-size:13px;line-height:1.7}
+.azg-rib li b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c,var(--azg-ac));color:var(--azg-on);font-size:13px}
+.azg-rib li.conf::after{content:"تأیید";font-size:13px;color:var(--azg-mu)}
+
+/* ═════ هیرو: صورت فلکی (.azh) ═════ */
+.azh{--h-bg1:#07102a;--h-bg2:#140c2b;--h-tx:#f2f6ff;--h-mu:#b8c4e6;position:relative;isolation:isolate;overflow:hidden;color:var(--h-tx);
+  background:linear-gradient(160deg,var(--h-bg1),var(--h-bg2));border-radius:20px;padding:clamp(18px,4vw,40px);direction:rtl;font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;letter-spacing:0}
+.azh .aur{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.azh .aur i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(70px);opacity:.45;will-change:transform}
+.azh .aur i:nth-child(1){background:radial-gradient(closest-side,rgba(42,245,200,.5),transparent);top:-18%;inset-inline-start:-12%;animation:azh-a 16s ease-in-out infinite alternate}
+.azh .aur i:nth-child(2){background:radial-gradient(closest-side,rgba(255,77,141,.4),transparent);bottom:-22%;inset-inline-end:-10%;animation:azh-a 19s ease-in-out infinite alternate-reverse}
+.azh .aur i:nth-child(3){background:radial-gradient(closest-side,rgba(91,155,255,.45),transparent);top:28%;inset-inline-start:34%;width:34vmax;height:34vmax;animation:azh-a 22s ease-in-out infinite alternate}
+@keyframes azh-a{to{transform:translate(6vmax,4vmax) scale(1.12)}}
+.azh .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(14px,3vw,36px);align-items:center}
+@media(max-width:860px){.azh .stage{grid-template-columns:minmax(0,1fr)}}
+.azh h2,.azh h1{margin:0 0 12px;font-size:clamp(26px,5vw,46px);font-weight:900;line-height:1.4;letter-spacing:0}
+.azh .lead{margin:0 0 14px;font-size:clamp(16px,2vw,18px);line-height:1.9;color:var(--h-mu);max-width:62ch}
+.azh .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.azh .chip{font:inherit;font-size:14px;font-weight:700;color:var(--h-tx);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.azh .chip i{width:10px;height:10px;border-radius:50%;background:var(--k)}
+.azh .chip em{font-style:normal;font-size:13px;color:var(--h-mu)}
+.azh .chip.on,.azh .chip:hover,.azh .chip:focus-visible{border-color:var(--k);background:rgba(255,255,255,.14)}
+.azh .cnv{position:relative;min-width:0}
+.azh .cnv svg{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation;direction:ltr}
+.azh .cn-halo{opacity:.9;transition:opacity .35s}
+.azh .cn-ring{fill:none;stroke:rgba(255,255,255,.11);stroke-width:1;stroke-dasharray:3 7}
+.azh .cn-ed{fill:none;stroke-linecap:round;stroke-width:1.1;opacity:.34;transition:opacity .25s,stroke-width .25s}
+.azh .cn-nd{cursor:pointer;outline:none}
+.azh .cn-nd .glow{opacity:.35;transition:opacity .25s}
+.azh .cn-nd .pulse{fill:none;stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center;animation:azh-p 3.4s ease-out infinite;animation-delay:var(--dl,0s)}
+@keyframes azh-p{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.6);opacity:0}}
+.azh .cn-lb{font:700 15px Vazirmatn,Tahoma,"Segoe UI",sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#060a1c;stroke-width:5px;stroke-linejoin:round;opacity:0;transition:opacity .2s;pointer-events:none;letter-spacing:0}
+.azh .cn-ct{font:900 17px Vazirmatn,Tahoma,"Segoe UI",sans-serif;text-anchor:middle;opacity:.95;pointer-events:none;letter-spacing:0}
+.azh .cn-pk{fill:#fff;pointer-events:none;filter:drop-shadow(0 0 5px #fff)}
+.azh .cnv.hl .cn-nd:not(.on) .dot{opacity:.22}
+.azh .cnv.hl .cn-nd:not(.on) .glow,.azh .cnv.hl .cn-nd:not(.on) .pulse{opacity:0}
+.azh .cnv.hl .cn-ed:not(.on){opacity:.05}
+.azh .cnv.hl .cn-ed.on{opacity:.95;stroke-width:2}
+.azh .cnv.hl .cn-halo:not(.on){opacity:.25}
+.azh .cn-nd.on .cn-lb{opacity:1}
+.azh .cn-nd.me .dot{stroke:#fff;stroke-width:2}
+.azh .cn-card{position:relative;margin:2px auto 0;width:min(100%,460px);padding:11px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;gap:12px;backdrop-filter:blur(8px)}
+.azh .cn-card .sw{flex:none;width:12px;height:12px;border-radius:50%;background:var(--k,#fff);box-shadow:0 0 14px var(--k,#fff)}
+.azh .cn-card .tt{flex:1;min-width:0;line-height:1.6}
+.azh .cn-card b{display:block;font-size:15px;color:#fff}
+.azh .cn-card .sub{display:block;font-size:13px;color:var(--h-mu)}
+.azh .cn-card .sub.kv{display:flex;flex-wrap:wrap;gap:2px 12px}
+.azh .cn-card .sub.kv b{display:inline;font-size:13px}
+.azh .cn-card .open{flex:none;font:inherit;font-size:13px;font-weight:800;color:#04101c;background:var(--k,#fff);border:0;border-radius:10px;padding:6px 12px;min-height:44px;cursor:pointer}
+.azh .cn-card.live{border-color:var(--k);box-shadow:0 14px 40px -12px var(--k)}
+.azh .cn-card:not(.live) .open{display:none}
+.azh .meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:6px;font-size:14px;color:var(--h-mu)}
+.azh .meta b{font-size:22px;color:#fff;margin-inline-end:6px;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.azh .cn-lb{font-size:21px;stroke-width:7px}.azh .cn-ct{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.azh .aur i,.azh .cn-nd .pulse{animation:none!important}.azh .cn-lb{transition:none}}
+@media print{.azh .aur{display:none}.azh{background:#fff;color:#000}}
+
+/* هیروی صفحه‌ی آیتم (.azp): نورافکن با --mx/--my */
+.azp{position:relative;overflow:hidden;border-radius:20px;padding:clamp(18px,4vw,34px);color:var(--azg-tx);border:1px solid var(--c);--mx:70%;--my:20%;
+  background:radial-gradient(520px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) 26%,transparent),transparent 60%),linear-gradient(135deg,var(--cs),var(--azg-sf))}
+.azp .gh{position:absolute;inset-inline-end:14px;top:-18px;font-size:clamp(110px,22vw,200px);font-weight:900;line-height:1;color:var(--c);opacity:.13;pointer-events:none;user-select:none}
+.azp .in{position:relative}.azp .eb{font-size:14px;font-weight:700;color:var(--azg-mu);margin-bottom:6px}
+.azp h2{margin:0 0 10px;font-size:clamp(24px,4.6vw,40px);line-height:1.45;letter-spacing:0}
+.azp .lead{margin:0 0 14px;max-width:62ch;font-size:clamp(16px,2vw,18px);line-height:1.9;color:var(--azg-mu)}
+.azp .st{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:0 0 12px}
+.azp .st div{background:var(--azg-sf);border:1px solid var(--azg-bd);border-radius:14px;padding:8px 12px;font-size:13px;color:var(--azg-mu)}
+.azp .st b{display:block;font-size:24px;color:var(--c);font-variant-numeric:tabular-nums;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.azp{--mx:70%;--my:20%}}

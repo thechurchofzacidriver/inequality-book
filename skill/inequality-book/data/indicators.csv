@@ -1,0 +1,19 @@
+country,metric,value,unit,year,definition,source,tier,status
+SK,income_gini_after_tax,23.0,index,2025,پس از مالیات و انتقال,Eurostat SE,primary,verified
+BE,income_gini_after_tax,23.4,index,2025,همان,Eurostat SE,primary,verified
+CZ,income_gini_after_tax,24.0,index,2025,همان,Eurostat SE,primary,verified
+SI,income_gini_after_tax,24.6,index,2025,همان,Eurostat SE,primary,verified
+PL,income_gini_after_tax,24.9,index,2025,همان,Eurostat SE,primary,verified
+EU,income_gini_after_tax,29.2,index,2025,همان,Eurostat SE,primary,verified
+SK,wealth_gini,0.38,index,?,UBS modeled,UBS GWR ویرایش؟,secondary,conflict-CF02
+BE,wealth_gini,0.47,index,?,UBS modeled,UBS GWR ویرایش؟,secondary,conflict-CF02
+BE,median_wealth,277166,USD,2025,per adult,UBS GWR2026,secondary,verified-soft
+SE,wealth_gini,0.75,index,?,UBS modeled,UBS GWR,secondary,verified-soft
+DK,cgt_top_rate,42,%,2026,سهام,Tax Foundation,secondary,verified
+NO,cgt_top_rate,37.84,%,2026,سهام,Tax Foundation,secondary,verified
+BE,cgt_rate,10,%,2026,معافیت ۱۰۰۰۰ یورو,EY/KPMG,secondary,verified
+SG,homeownership,~90,%,2024,کل کشور,HDB/CLC,primary,verified-soft
+SG,hdb_population_share,~80,%,2024,ساکنان HDB,CLC,primary,verified-soft
+AT-VIE,social_housing_share,~60,%,2024,شهرداری/یارانه‌ای,Stadt Wien,primary,needs-primary
+DK,ejendomsvaerdiskat_rate,0.51,%,2026,ملک؛ تا DKK 9007000؛ دولت مرکزی,GlobalPropertyGuide,secondary,verified-soft
+DK,grundskyld_rate,1.6-3.4,%,historical,زمین؛ شهرداری‌متغیر,—,—,needs-primary

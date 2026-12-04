@@ -1,0 +1,4 @@
+id,chapter,claim,value,unit,year,geo,definition,tier,source,ref_detail,url,plain_fa,status,verified_on
+T-01,آزمون,ردیف کهنه,1,x,2020,SK,d,primary,s,r,,p,verified,2025-01-01
+T-02,آزمون,ردیف بی‌تاریخ,2,x,2020,SK,d,primary,s,r,,p,verified-soft,
+T-03,آزمون,ردیف تازه,3,x,2026,SK,d,primary,s,r,,p,verified,2026-11-30

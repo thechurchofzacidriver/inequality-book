@@ -1,0 +1,10 @@
+axis,value,label_fa,meaning
+norm_status,in-force,لازم‌الاجرا,قانون/ماده تصویب و ابلاغ شده و معتبر است
+norm_status,enacted-pending,تصویب‌شده در انتظار اجرا,تصویب شده ولی آیین‌نامه/ابلاغ/آغاز اجرا مانده
+norm_status,proposed,پیشنهادی,لایحه/طرح/پیش‌نویس؛ الزام‌آور نیست
+norm_status,suspended,معلق,تصویب‌شده ولی اجرا متوقف یا تعلیق‌شده
+norm_status,unknown,نامعلوم,وضعیت از متن اولیه دیده نشده؛ «نیازمند تأیید»
+enforce_status,active,فعال,در عمل اجرا و وصول می‌شود
+enforce_status,partial,نیمه‌فعال,اجرا یا وصول ناقص یا گزینشی
+enforce_status,suspended,معلق,در عمل متوقف است
+enforce_status,unknown,نامعلوم,دادهٔ اجرا (وصول، پرونده، عملکرد حسابرسی‌شده) دیده نشده
