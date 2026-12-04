@@ -1,0 +1,22 @@
+metric,value,unit,year,geo,definition,source,tier,status,conflict,norm_status,enforce_status
+housing_share_expenditure,42.2,%,?,ملی,نامشخص,بدنه گزارش PDF,tertiary,unverified,CF01,—,—
+housing_share_expenditure_urban,41.7,%,1404,شهری,هزینه,khabarfarsi→SCI?,secondary,unverified,CF01,—,—
+housing_share_expenditure_tehran,56.7,%,?,تهران,نامشخص,جدول گزارش PDF,tertiary,unverified,CF01,—,—
+vacant_units,~2.5,میلیون واحد,1395,ملی,سرشماری؛ واحد (نه مترمربع),SCI,primary,needs-primary,CF03,—,—
+vacant_area,میلیون‌ها,مترمربع,?,ملی,واحد نامشخص,گزارش PDF,tertiary,rejected-unit,CF03,—,—
+vacant_housing_tax_collection,?,—,?,ملی,وصول واقعی؛ گرهخورده به سامانهٔ املاک و اسکان,SCI/سازمان امور مالیاتی,primary,needs-primary,—,in-force,unknown
+cgt_law_name,مالیات بر سوداگری و سفته‌بازی,—,1404?,ملی,نام جدید,sarmayegan/mrc,secondary,unverified,—,unknown,unknown
+cgt_law_status,?,—,1405,ملی,اجرا/تعلیق,shora-gc.ir + rc.majlis.ir,primary,needs-primary,—,unknown,unknown
+cgt_inflation_adjustment,?,—,?,ملی,آیا تعدیل تورمی در متن نهایی هست؟,rc.majlis.ir,primary,needs-primary,—,unknown,unknown
+density_sales_share,?,%,1404-1405,تهران,مصوب vs عملکرد حسابرسی‌شده,shafaf.tehran.ir,primary,needs-primary,—,—,—
+fertility,~1.5,فرزند,?,ملی,—,SCI/ثبت‌احوال,primary,unverified,—,—,—
+median_age,~34,سال,?,ملی,—,SCI,primary,unverified,—,—,—
+wealth_distribution,وجود ندارد,—,—,ملی,نبود دادهٔ رسمی (باید ردّ جست‌وجو ثبت شود),—,—,confirmed-gap,—,—,—
+law_land_use_year,1374 (اصلاح ۱۳۸۵),سال,1374,ملی,قانون حفظ کاربری اراضی زراعی و باغ‌ها؛ مصوب ۱۳۷۴/۰۳/۳۱,ekhtebar.ir؛ shenasname.ir؛ FAOLEX,secondary,verified-soft,CF07,in-force,partial
+law_land_use_art2_levy,80,%,1374,ملی,ماده ۲: هنگام صدور مجوز تغییر کاربری ۸۰٪ قیمت روز زمین پس از تغییر کاربری به‌عنوان عوارض از مالک گرفته می‌شود,ekhtebar.ir (متن قانون),secondary,verified-soft,—,in-force,unknown
+law_land_use_art2_enforcement,?,—,?,ملی,وصول واقعی این عوارض و سرنوشت آن؛ سرنخ پژوهشی برای فصل زمین,rc.majlis.ir + گزارش دیوان محاسبات,primary,needs-primary,—,in-force,unknown
+law_boundary_year,1384,سال,1384,ملی,قانون تعاریف محدوده و حریم شهر روستا و شهرک,rc.majlis.ir,primary,needs-primary,—,in-force,unknown
+commission_art5,?,—,?,ملی,کمیسیون ماده ۵ شورای عالی شهرسازی و معماری؛ ترکیب و اختیار,rc.majlis.ir,primary,needs-primary,—,in-force,unknown
+article_100,?,—,?,ملی,ماده ۱۰۰ قانون شهرداری؛ تخلف ساختمانی و جریمه,rc.majlis.ir,primary,needs-primary,—,in-force,unknown
+const_art31,متن اصل ۳۱,—,—,ملی,داشتن مسکن متناسب با نیاز حق هر فرد و خانوادهٔ ایرانی است,rc.majlis.ir (قانون اساسی),primary,needs-primary,CF05,in-force,—
+const_art51_85_34,متن اصول,—,—,ملی,۵۱ مالیات به موجب قانون؛ ۸۵ عدم واگذاری تقنین؛ ۳۴ دادخواهی,rc.majlis.ir (قانون اساسی),primary,needs-primary,CF05,in-force,—

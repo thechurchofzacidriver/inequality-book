@@ -1,0 +1,22 @@
+country:
+role:                  # success | failure | counter-case
+lesson:                # «کشور X به ما می‌گوید ___»
+spine_step:            # این کشور چه درسی به سؤال ناظر می‌دهد
+as_of:                 # تاریخ آخرین راستی‌آزمایی
+metrics:               # هر ورودی: {value, unit, year, definition, source, tier, status, claim_id}
+  income_gini_after_tax:
+  wealth_gini:
+  housing_tenure:
+  land_tax:
+  cgt_top_rate:
+  inheritance_top_rate:
+land_system:
+housing_system:
+tax_system:
+transfer_package:      # بستهٔ اصلی (محدودیت + اجزای همراه)
+  imported_to_iran:
+  dropped_in_transfer:
+iran_mirror_hook:      # این کارت به کدام مسئلهٔ ایران گره می‌خورد
+caveats:               # چه چیزی با ایران قابل‌مقایسه نیست
+steelman:              # قوی‌ترین اعتراض به درس این کشور
+sources:

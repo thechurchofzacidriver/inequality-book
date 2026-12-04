@@ -1,0 +1,15 @@
+country,area_kkm2,area_basis,pop_m,density_stated,constraint_type,habitable_constraint,fertility,median_age,urban_footprint_pct,tier,status,note
+IR,1648,total,87,53,mixed,آب/فرونشست/لرزه/تمرکز شغل + مجوز و حریم,1.5,34,?,tertiary,unverified,CF09
+SG,0.73,total,6,8000,none,عملاً هیچ,1.0,?,—,secondary,verified-soft,
+EG,1000,total,107,110,physical,۹۵٪ جمعیت روی ~۵٪ خاک (CF08),2.8,?,—,secondary,verified-soft,
+JP,378,total,124,330,physical,~۷۰٪ کوهستان,1.2,?,—,secondary,verified-soft,
+NL,41.5,total,18,434,physical,زیر تراز دریا,1.4,?,—,secondary,verified-soft,CF06: پایلوت ۰٫۱ رقم ~520 داشت (مبنای خشکی)
+KR,100,total,52,520,mixed,تمرکز سئول,0.7,?,—,secondary,verified-soft,
+UK,244,total,68,280,legal,کمربند سبز/مجوز صلاحدیدی,1.6,?,—,secondary,verified-soft,
+TR,783,total,85,110,mixed,تورم/مالی؛ زلزله,1.9,?,—,secondary,unverified,
+DK,?,total,?,?,?,?,?,?,?,secondary,needs-primary,ردیف بذری برای فصل زمین
+EE,?,total,?,?,?,?,?,?,?,secondary,needs-primary,ردیف بذری برای فصل زمین
+AT-VIE,?,total,?,?,?,?,?,?,?,secondary,needs-primary,ردیف بذری برای فصل سرپناه
+FI-HEL,?,total,?,?,?,?,?,?,?,secondary,needs-primary,ردیف بذری برای فصل سرپناه
+HK,1.11457,land,7.5275,6870,mixed,حدود ۴۰٪ پارک ملی/ناحیهٔ ویژه (قید حقوقی) + شیب و دریا + اجارهٔ دولتی,?,?,—,primary,conflict-CF12,CF12
+CN,?,?,1409.67,?,mixed,مالکیت دولتی زمین شهری + کمربند کشاورزی + هوکو,?,?,—,primary,unverified,مساحت هنوز مکش نشده؛ جمعیت CN-10
