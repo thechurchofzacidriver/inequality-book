@@ -9,4 +9,4 @@ Licensed under CC BY-NC 4.0: https://creativecommons.org/licenses/by-nc/4.0/lega
 
 منابعی که کتاب به آن‌ها پیوند داده است، و فایل‌های شخص ثالث مانند قلم Vazirmatn، تابع مجوز خودشان‌اند.
 
-**اسکریپت‌ها** (`skill/inequality-book/scripts` و `build`) با مجوز MIT منتشر شده‌اند (فایل `LICENSE` در همان پوشه‌ها).
+**اسکریپت‌ها** (`skill/inequality-book/scripts`، `build` و `tools`) با مجوز MIT منتشر شده‌اند (فایل `LICENSE` در همان پوشه‌ها).
