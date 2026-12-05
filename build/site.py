@@ -118,7 +118,13 @@ order=[('index.html','صفحهٔ اول')]+[(b[0],b[2] if b[2]==b[3] else b[2]+'
 def shell(i,title,content):
     pv=order[i-1] if i>0 else None; nx=order[i+1] if i+1<len(order) else None
     def a(x,txt,c): return f'<a class="{c}" href="{x[0]}" title="{x[1]}">{txt}</a>' if x else f'<span class="{c} off" aria-disabled="true">{txt}</span>'
-    menu=''.join(f'<li><a href="{f}"{" aria-current=page" if j==i else ""}>{n}</a></li>' for j,(f,n) in enumerate(order))
+    def item(j,f,n):
+        link=f'<a href="{f}"{" aria-current=page" if j==i else ""}>{n}</a>'
+        s=[(x,h) for x,c,h,_ in built[j-1][4] if h] if j else []
+        if not s: return f'<li>{link}</li>'
+        ol=''.join(f'<li><a href="{"" if j==i else f}#{x}"{" data-jump" if j==i else ""}>{h}</a></li>' for x,h in s)
+        return f'<li class="br">{link}<details{" open" if j==i else ""}><summary aria-label="بخش‌های {n}"></summary><ol>{ol}</ol></details></li>'
+    menu=''.join(item(j,f,n) for j,(f,n) in enumerate(order))
     hdr=f'<header class="top"><a class="home" href="index.html">صفحهٔ اول</a>{a(pv,"→ قبلی","prev")}<details><summary>فهرست</summary><ol>{menu}</ol></details>{a(nx,"بعدی ←","next")}<i id="prog" aria-hidden="true"></i></header>'
     ftr='<footer class="bottom"><nav>'+(f'<a class="prev" href="{pv[0]}"><small>→ صفحهٔ قبل</small>{pv[1]}</a>' if pv else '<span></span>')+'<a href="index.html"><small>بازگشت</small>صفحهٔ اول</a>'+(f'<a class="next" href="{nx[0]}"><small>صفحهٔ بعد ←</small>{nx[1]}</a>' if nx else '<span></span>')+'</nav><p>نشان ⚑ یعنی مورد هنوز نیازمند تأیید است.</p></footer>'
     return f'<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#006D77"><title>{title}</title><link rel="stylesheet" href="assets/azgraphs.css"><link rel="stylesheet" href="assets/book.css"></head><body data-theme="light">{hdr}<main>{content}</main>{ftr}<button id="up" type="button" hidden>↑ بالا</button><dialog id="note" aria-label="منبع"><div></div><form method="dialog"><button>بستن</button></form></dialog><script src="assets/azgraphs.js"></script><script src="assets/data.js"></script><script src="assets/book.js"></script></body></html>'
@@ -134,7 +140,7 @@ ART='<svg class="scene" viewBox="0 0 420 300" aria-hidden="true" focusable="fals
 cover='<section class="sheet hero cover"><div class="covin"><div class="covtx"><small>کتاب تطبیقی با آیینهٔ ایران</small><h1>نابرابری، زمین، مسکن، مالیات</h1><p>چرا زحمت ما فقیرمان می‌کند؟</p><a class="cta" href="pre.html">خواندن را آغاز کنید</a></div>'+ART+'</div><a class="cue" href="#toc">فهرست فصل‌ها پایین‌تر است <span aria-hidden="true">↓</span></a></section>'
 def secs(f,sh):
     li=''.join(f'<li><a href="{f}#{s}">{h}</a></li>' for s,c,h,_ in sh if h)
-    return f'<details class="secs"><summary>بخش‌ها</summary><ol>{li}</ol></details>' if li else ''
+    return f'<details class="secs" open><summary>بخش‌ها</summary><ol>{li}</ol></details>' if li else ''
 toc='<section class="sheet" id="toc"><div class="col"><h2>فهرست</h2><ol class="cards">'+''.join(f'<li><a href="{f}"><small>{lab}</small>{t if t!=lab else ""}</a>{secs(f,sh)}</li>' for f,k,lab,t,sh,_ in built)+'</ol></div></section>'
 gm='<section class="sheet iran" id="graphs"><div class="col"><h2>نقشهٔ گراف‌ها</h2><ul class="gmap">'+''.join(f'<li><a href="{k}.html#{g}"><small>{lab}</small>{q}</a></li>' for q,k,lab,g,s in gmap)+'</ul></div></section>'
 open(O+'index.html','w').write(shell(0,'نابرابری، زمین، مسکن، مالیات',cover+toc+gm))
