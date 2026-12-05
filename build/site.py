@@ -87,7 +87,7 @@ def build(fn,k,lab):
     for n,p in enumerate([p for p in parts if p.strip()]):
         m=re.match(r'^#{2,3} (.*)\n',p); head=m[1] if m else ''; txt=p[m.end():] if m else p
         txt=re.sub(r'(\n\s*---)+\s*$','',txt.rstrip())
-        cls='iran' if head.startswith('آیینهٔ ایران') else 'dark' if head.startswith('سخت‌ترین') else 'kadr' if head.startswith('کادر') else ''
+        cls='iran' if re.match('آیینه(ٔ|\u200c?ی) ایران',head) else 'dark' if head.startswith('سخت‌ترین') else 'kadr' if head.startswith('کادر') else ''
         sid=f's{n}'; extra=''
         h=render(txt,k,defs)
         tb=tables(txt)
@@ -125,12 +125,13 @@ def shell(i,title,content):
 for i,(f,k,lab,t,sheets,defs) in enumerate(built,1):
     kick=f'<small>{lab}</small>' if t!=lab else ''
     toc=''.join(f'<li><a href="#{s}" data-jump>{h}</a></li>' for s,c,h,_ in sheets if h)
-    c=f'<section class="sheet hero">{kick}<h1>{t}</h1>'+(f'<ol class="in">{toc}</ol>' if toc else '')+'<p class="cue" aria-hidden="true">↓</p></section>'
+    c=f'<section class="sheet hero">{kick}<h1>{t}</h1>'+(f'<ol class="in">{toc}</ol>' if toc else '')+''+(f'<a class="cue" href="#{sheets[0][0]}">پایین بکشید و بخوانید <span aria-hidden="true">↓</span></a>' if sheets else '')+'</section>'
     for s,cl,h,body in sheets: c+=f'<section class="sheet {cl}" id="{s}"><div class="col">'+(f'<h2>{h}</h2>' if h else '')+body+'</div></section>'
     if defs:
         c+='<section class="sheet src" id="sources"><div class="col"><details><summary>منابع این صفحه ('+fanum(len(defs))+')</summary>'+''.join(f'<details id="{k}-f{n}"><summary><b>[{d}{fl}]</b> {html.escape(ls[0],quote=False)}</summary><p>'+'<br>'.join(link(html.escape(x,quote=False)) for x in ls[1:])+'</p></details>' for n,(d,fl,ls) in defs.items())+'</details></div></section>'
     open(O+f,'w').write(shell(i,t,c))
-cover='<section class="sheet hero cover"><small>کتاب تطبیقی با آیینهٔ ایران</small><h1>نابرابری، زمین، مسکن، مالیات</h1><p>چرا زحمت ما فقیرمان می‌کند؟</p><a class="cta" href="pre.html">خواندن را آغاز کنید ←</a></section>'
+ART='<svg class="scene" viewBox="0 0 420 300" aria-hidden="true" focusable="false"><circle cx="318" cy="70" r="46" fill="#FFC145"/><path d="M8 214c34-66 112-92 178-58 44-46 150-40 196 22 34 46 30 96-14 108-96 26-262 24-336-4C0 270-10 248 8 214Z" fill="#A8EBDD"/><g fill="#fff"><rect x="74" y="164" width="74" height="70" rx="16"/><rect x="176" y="142" width="86" height="92" rx="18"/><rect x="288" y="180" width="64" height="56" rx="14"/></g><g fill="#FF5A5F"><path d="M62 176 99 136q12-12 24 0l37 40q6 10-8 10H70q-14 0-8-10Z"/><path d="M279 192 308 160q12-12 24 0l29 32q6 10-8 10h-66q-14 0-8-10Z"/></g><path d="M163 155 207 110q12-12 24 0l44 45q6 11-8 11h-96q-14 0-8-11Z" fill="#FFC145"/><g fill="#073737"><rect x="99" y="198" width="24" height="36" rx="11"/><rect x="206" y="192" width="26" height="42" rx="12"/><rect x="310" y="208" width="20" height="28" rx="9"/><rect x="190" y="164" width="18" height="18" rx="6"/><rect x="230" y="164" width="18" height="18" rx="6"/></g><g stroke="#073737" stroke-width="7" stroke-linecap="round"><path d="M44 236v-30M381 240v-34M268 250v-22"/></g><g fill="#00A38C"><circle cx="44" cy="196" r="24"/><circle cx="381" cy="192" r="27"/><circle cx="268" cy="220" r="17"/></g></svg>'
+cover='<section class="sheet hero cover"><div class="covin"><div class="covtx"><small>کتاب تطبیقی با آیینهٔ ایران</small><h1>نابرابری، زمین، مسکن، مالیات</h1><p>چرا زحمت ما فقیرمان می‌کند؟</p><a class="cta" href="pre.html">خواندن را آغاز کنید</a></div>'+ART+'</div><a class="cue" href="#toc">فهرست فصل‌ها پایین‌تر است <span aria-hidden="true">↓</span></a></section>'
 toc='<section class="sheet" id="toc"><div class="col"><h2>فهرست</h2><ol class="cards">'+''.join(f'<li><a href="{f}"><small>{lab}</small>{t if t!=lab else ""}</a></li>' for f,k,lab,t,_,_ in built)+'</ol></div></section>'
 gm='<section class="sheet iran" id="graphs"><div class="col"><h2>نقشهٔ گراف‌ها</h2><ul class="gmap">'+''.join(f'<li><a href="{k}.html#{g}"><small>{lab}</small>{q}</a></li>' for q,k,lab,g,s in gmap)+'</ul></div></section>'
 open(O+'index.html','w').write(shell(0,'نابرابری، زمین، مسکن، مالیات',cover+toc+gm))

@@ -32,7 +32,7 @@ for fn,k,lab in F:
     h=re.sub(r'<p>((?:(?!</p>).)*?⚑(?:(?!</p>).)*)</p>',r'<div class="flag"><b>⚑ نیازمند تأیید</b><p>\1</p></div>',h,flags=re.S)
     h=h.replace('<table>','<div class="tw"><table>').replace('</table>','</table></div>').replace('<hr />','')
     # Iran mirror: boxed section
-    h=re.sub(r'<h2>(آیینهٔ ایران.*?)</h2>(.*?)(?=<h2>|<h3>کادر|$)',r'<h2 class="ir">\1</h2><section class="iran">\2</section>',h,flags=re.S)
+    h=re.sub(r'<h2>(آیینه(?:ٔ|\u200c?ی) ایران.*?)</h2>(.*?)(?=<h2>|<h3>کادر|$)',r'<h2 class="ir">\1</h2><section class="iran">\2</section>',h,flags=re.S)
     if defs or tail:
         h+='<div class="src"><h4>منابع</h4>'
         for n,(d,fl,ls) in defs.items():
