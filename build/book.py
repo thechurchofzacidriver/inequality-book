@@ -1,6 +1,6 @@
 import re,html,markdown
 D='../text/'  # folder of the current md files
-F=[('preface-v02','pre','پیش‌گفتار'),('intro-v02','intro','مقدمه'),('ch01-v08','ch1','فصل ۱'),('ch02-v09','ch2','فصل ۲'),('ch03-v15','ch3','فصل ۳'),('ch04-v12','ch4','فصل ۴'),('ch05-v20','ch5','فصل ۵'),('ch06-v06','ch6','فصل ۶'),('conclusion-v07','end','جمع‌بندی'),('appendix-tenant-v04','app','پیوست')]
+F=[('preface-v02','pre','پیش‌گفتار'),('intro-v02','intro','مقدمه'),('ch01-v08','ch1','فصل ۱'),('ch02-v09','ch2','فصل ۲'),('ch03-v15','ch3','فصل ۳'),('ch04-v12','ch4','فصل ۴'),('ch05-v20','ch5','فصل ۵'),('ch06-v01','ch6','فصل ۶'),('ch07-v07','ch7','فصل ۷'),('conclusion-v07','end','جمع‌بندی'),('appendix-tenant-v04','app','پیوست')]
 fa=str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹')
 def num(s): return int(s.translate(str.maketrans('۰۱۲۳۴۵۶۷۸۹','0123456789')))
 def link(t): return re.sub(r'https?://[^\s<؛]+',lambda m:f'<a href="{m[0]}" dir="ltr">{m[0]}</a>',t)
