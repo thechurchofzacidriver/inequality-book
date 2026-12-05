@@ -1,0 +1,11 @@
+name: cgt-selftest
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/cgt/cgt_microsim.py
+      - run: git diff --exit-code -- tools/cgt/cgt_grid.csv
