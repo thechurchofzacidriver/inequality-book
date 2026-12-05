@@ -4,7 +4,7 @@ if(!calm)document.body.classList.add('stack');
 function place(){S.forEach(function(s){if(!s.classList.contains('src'))s.style.setProperty('--top',Math.min(H,innerHeight-s.offsetHeight)+'px')})}
 var up=document.getElementById('up');up.onclick=function(){scrollTo({top:0,behavior:calm?'auto':'smooth'})};
 function move(){up.hidden=scrollY<innerHeight*.6;var m=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(m>0?scrollY/m:0)+')';
- if(calm)return;S.forEach(function(s){if(!s.classList.contains('iran'))return;var k=Math.max(0,Math.min(1,s.getBoundingClientRect().top/innerHeight));s.style.transform=k?'translateX('+(k*28)+'%)':''})}
+ if(calm)return;S.forEach(function(s){if(!s.classList.contains('iran'))return;var k=Math.max(0,Math.min(1,(s.getBoundingClientRect().top-H-24)/innerHeight));s.style.transform=k?'translateX('+(k*28)+'%)':''})}
 /* جای واقعی عنصر در جریان صفحه، بی‌اثر چسبندگی */
 function jump(el){document.body.classList.remove('stack');S.forEach(function(s){s.style.transform=''});
  var y=el.getBoundingClientRect().top+scrollY-H-12,sh=el.closest('.sheet'),stick=sh.getBoundingClientRect().top+scrollY+sh.offsetHeight-innerHeight,top=sh.getBoundingClientRect().top+scrollY-H;
