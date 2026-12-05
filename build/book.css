@@ -73,3 +73,6 @@ button{border-radius:99px}.graph{border:0;border-radius:28px;box-shadow:0 0 0 3p
 @media(max-width:760px){.covin{grid-template-columns:1fr;gap:8px}.scene{order:-1;max-height:26vh}.covtx h1{margin:6px 0}}
 @media(prefers-reduced-motion:reduce){.cue span{animation:none}}
 @media print{.cue,.scene{display:none!important}.sheet{box-shadow:none;border-radius:0}}
+
+.cards .secs{margin-top:6px;font-size:15px}.cards .secs summary{cursor:pointer;font-weight:700;padding:8px 14px}.cards .secs ol{list-style:none;margin:0;padding:0 14px 8px}.cards .secs li{all:revert;margin:0}.cards .secs ol li a{all:revert;display:block;padding:7px 0;color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+.cards{align-items:start}.cards>li>a{height:auto}
