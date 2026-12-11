@@ -1,0 +1,22 @@
+name: نقد تخصصی ادعا
+description: استدلال، تعریف، مقایسه یا نتیجه‌ای که به نظرتان نادرست یا ناقص است.
+title: "[نقد ادعا] "
+labels: ["نقد-ادعا"]
+body:
+  - type: input
+    id: where
+    attributes: {label: کجای کتاب؟, description: "فصل و شمارهٔ پانویس، مثل: فصل ۳، پانویس ۱۲"}
+    validations: {required: true}
+  - type: input
+    id: claim
+    attributes: {label: شناسهٔ ادعا (اگر می‌دانید), description: "مثل C-01 یا CF01 در data/claims.csv و data/conflicts.csv"}
+  - type: textarea
+    id: critique
+    attributes: {label: نقد شما, description: "چه چیزی نادرست یا ناقص است و چرا."}
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes: {label: شاهد یا منبع بهتر, description: "پژوهش، داده یا متن قانونی که نقد را پشتیبانی می‌کند."}
+  - type: input
+    id: expertise
+    attributes: {label: زمینهٔ تخصصی شما (اختیاری)}

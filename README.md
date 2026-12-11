@@ -20,3 +20,6 @@
 
 ## گزارش خطا
 خطا، منبع بهتر یا نقد را در بخش Issues بنویسید و فصل، شماره‌ی پانویس و منبع را بیاورید.
+
+---
+*English:* A Persian-language comparative book on inequality, land, housing and tax, with an "Iran mirror" in every chapter. Its question: why does work make some households poorer while held assets make others richer? The answer it follows chapter by chapter is that much of this gap is made by rules (who may build, who captures rising land values, how long a tenant may stay, what gets taxed), and rules can be rewritten. Every key number has a source, year and definition in `data/claims.csv`; source conflicts are logged in `data/conflicts.csv`. Draft for critique, v0.3.0; text and data CC BY-NC 4.0, scripts MIT.

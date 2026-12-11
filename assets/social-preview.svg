@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs><radialGradient id="g" cx="80%" cy="20%" r="90%"><stop offset="0" stop-color="#24476f"/><stop offset="0.6" stop-color="#0f1f33"/></radialGradient></defs>
+  <rect width="1280" height="640" fill="url(#g)"/>
+  <rect x="60" y="60" width="1160" height="520" fill="none" stroke="#b08d57" stroke-width="2" rx="8"/>
+  <text x="1180" y="270" text-anchor="start" direction="rtl" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="900" font-size="64" fill="#f3ead7">نابرابری، زمین، مسکن، مالیات</text>
+  <text x="1180" y="350" text-anchor="start" direction="rtl" font-family="Vazirmatn, Tahoma, sans-serif" font-size="30" fill="#d9c39a">کتاب باز فارسی، با آیینهٔ ایران · پیش‌نویس برای نقد</text>
+  <text x="1180" y="520" text-anchor="end" font-family="Vazirmatn, Tahoma, sans-serif" font-size="24" letter-spacing="4" fill="#b08d57">ACIDRIVER · thechurchofzacidriver.github.io</text>
+</svg>

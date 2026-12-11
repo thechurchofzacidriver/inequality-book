@@ -1,0 +1,24 @@
+name: پرسش حقوقی
+description: جایی که پاسخ به متن قانون، رأی یا نظریهٔ مشورتی نیاز دارد.
+title: "[پرسش حقوقی] "
+labels: ["پرسش-حقوقی"]
+body:
+  - type: markdown
+    attributes: {value: "تحلیل‌های این کتاب تحلیل سیاستی است، نه مشاورهٔ حقوقی برای پروندهٔ مشخص. اطلاعات شخصی یا پرونده‌ای ننویسید."}
+  - type: input
+    id: where
+    attributes: {label: کجای کتاب؟, description: "فصل و شمارهٔ پانویس، مثل: فصل ۳، پانویس ۱۲"}
+    validations: {required: true}
+  - type: input
+    id: claim
+    attributes: {label: شناسهٔ ادعا (اگر می‌دانید), description: "مثل C-01 یا CF01 در data/claims.csv و data/conflicts.csv"}
+  - type: textarea
+    id: question
+    attributes: {label: پرسش}
+    validations: {required: true}
+  - type: textarea
+    id: known
+    attributes: {label: آنچه می‌دانیم, description: "قانون، رأی یا نوشته‌ای که تا حالا دیده‌اید."}
+  - type: textarea
+    id: needed
+    attributes: {label: آنچه لازم است, description: "چه سندی پاسخ را روشن می‌کند؟"}
