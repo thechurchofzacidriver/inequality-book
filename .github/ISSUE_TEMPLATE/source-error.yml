@@ -1,0 +1,20 @@
+name: خطای منبع یا عدد
+description: عدد، تاریخ، نقل‌قول یا ارجاعی که با منبعش نمی‌خواند.
+title: "[خطای منبع] "
+labels: ["خطای-منبع"]
+body:
+  - type: input
+    id: where
+    attributes: {label: کجای کتاب؟, description: "فصل و شمارهٔ پانویس، مثل: فصل ۳، پانویس ۱۲"}
+    validations: {required: true}
+  - type: input
+    id: claim
+    attributes: {label: شناسهٔ ادعا (اگر می‌دانید), description: "مثل C-01 یا CF01 در data/claims.csv و data/conflicts.csv"}
+  - type: textarea
+    id: wrong
+    attributes: {label: آنچه در کتاب آمده, description: "متن یا عدد را دقیق نقل کنید."}
+    validations: {required: true}
+  - type: textarea
+    id: right
+    attributes: {label: آنچه منبع می‌گوید, description: "پیوند، صفحه یا جدول، و تاریخی که منبع را دیدید."}
+    validations: {required: true}

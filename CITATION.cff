@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "اگر از این کتاب استفاده می‌کنید، لطفاً به این شکل ارجاع دهید. / Please cite as below."
+title: "نابرابری، زمین، مسکن، مالیات (Inequality, Land, Housing, Tax) — پیش‌نویس برای نقد"
+type: book
+version: 0.3.0
+date-released: 2026-12-05
+authors:
+  - name: "TODO: author name as it should appear in citations"   # LICENSE.md: © 2026 AcidRiver
+license: CC-BY-NC-4.0
+url: "https://thechurchofzacidriver.github.io/inequality-book/"
+repository: "https://github.com/thechurchofzacidriver/inequality-book"
+languages: [fa]
+keywords: [inequality, land, housing, tax-policy, iran, persian]
