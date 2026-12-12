@@ -1,8 +1,10 @@
 import re,html,markdown,json,os,shutil,glob
 exec(open('book.py').read().split("out=[];")[0])
 from fix import *
+from seo import head_seo
 O='/mnt/user-data/outputs/book-v02/'; shutil.rmtree(O,ignore_errors=True); os.makedirs(O+'assets')
 shutil.copy('/tmp/fan/graphs/azgraphs.css',O+'assets/'); shutil.copy('/tmp/fan/graphs/azgraphs.js',O+'assets/')
+shutil.copy('og.png',O+'assets/og.png')
 shutil.copy(glob.glob('nm/**/Vazirmatn*wght*.woff2',recursive=True)[0],O+'assets/vazirmatn.woff2')
 dig=lambda s:int(s.translate(str.maketrans('۰۱۲۳۴۵۶۷۸۹','0123456789')))
 def fanum(n): return str(n).translate(fa)
@@ -127,7 +129,8 @@ def shell(i,title,content):
     menu=''.join(item(j,f,n) for j,(f,n) in enumerate(order))
     hdr=f'<header class="top"><a class="home" href="index.html">صفحهٔ اول</a>{a(pv,"→ قبلی","prev")}<details><summary>فهرست</summary><ol>{menu}</ol></details>{a(nx,"بعدی ←","next")}<i id="prog" aria-hidden="true"></i></header>'
     ftr='<footer class="bottom"><nav>'+(f'<a class="prev" href="{pv[0]}"><small>→ صفحهٔ قبل</small>{pv[1]}</a>' if pv else '<span></span>')+'<a href="index.html"><small>بازگشت</small>صفحهٔ اول</a>'+(f'<a class="next" href="{nx[0]}"><small>صفحهٔ بعد ←</small>{nx[1]}</a>' if nx else '<span></span>')+'</nav><p>نشان ⚑ یعنی مورد هنوز نیازمند تأیید است.</p></footer>'
-    return f'<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#006D77"><title>{title}</title><link rel="stylesheet" href="assets/azgraphs.css"><link rel="stylesheet" href="assets/book.css"></head><body data-theme="light">{hdr}<main>{content}</main>{ftr}<button id="up" type="button" hidden>↑ بالا</button><dialog id="note" aria-label="منبع"><div></div><form method="dialog"><button>بستن</button></form></dialog><script src="assets/azgraphs.js"></script><script src="assets/data.js"></script><script src="assets/book.js"></script></body></html>'
+    seo_m,seo_ld=head_seo(order[i][0],title,content)
+    return f'<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#006D77"><title>{title}</title>{seo_m}<link rel="stylesheet" href="assets/azgraphs.css"><link rel="stylesheet" href="assets/book.css">{seo_ld}</head><body data-theme="light">{hdr}<main>{content}</main>{ftr}<button id="up" type="button" hidden>↑ بالا</button><dialog id="note" aria-label="منبع"><div></div><form method="dialog"><button>بستن</button></form></dialog><script src="assets/azgraphs.js"></script><script src="assets/data.js"></script><script src="assets/book.js"></script></body></html>'
 for i,(f,k,lab,t,sheets,defs) in enumerate(built,1):
     kick=f'<small>{lab}</small>' if t!=lab else ''
     toc=''.join(f'<li><a href="#{s}" data-jump>{h}</a></li>' for s,c,h,_ in sheets if h)
